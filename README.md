@@ -17,3 +17,6 @@ url:
 <img width="1345" height="527" alt="image" src="https://github.com/user-attachments/assets/f895d5ce-91c8-4041-8f49-5b0c78a0483f" />
 
 
+For testing - using React testing library
+
+``` npm test ```
