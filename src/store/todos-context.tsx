@@ -1,5 +1,6 @@
-import React, {useState} from "react";
+import React from "react";
 import Todos from "../models/todos";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 type todoContextObj = {
     items: Todos[];
@@ -13,9 +14,11 @@ export const TodosContext = React.createContext<todoContextObj>({
  removeTodo: (id: string) => {}
 });
 
+// React.FC doesn't include children in React 18 — use this instead
+type Props = { children: React.ReactNode };
 
-const TodoContextprovider: React.FC = (props) => {
- const [todos, setTodos] = useState< Todos[] >([])
+const TodoContextprovider: React.FC<Props> = ({children}) => {
+ const [todos, setTodos] = useLocalStorage< Todos[] >("todos",[])
 
   const addTodoHandler = (text: string) => {
     const NewTodo = new Todos(text);
@@ -37,7 +40,7 @@ const TodoContextprovider: React.FC = (props) => {
   }
 
     return <TodosContext.Provider value={contextValue}>
-        {props.children}
+        {children}
     </TodosContext.Provider>
 } 
 
