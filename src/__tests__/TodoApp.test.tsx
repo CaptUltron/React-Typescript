@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom';
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -33,8 +34,9 @@ beforeEach(() => {
 test("renders the todo app with an empty list on first load", () => {
   render(<App />);
 
-  // The main heading should be visible
-  expect(screen.getByRole("heading", { name: /todos/i })).toBeInTheDocument();
+  // The form inputs should be visible
+  expect(screen.getByRole("textbox")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /add todo/i })).toBeInTheDocument();
 
   // No todo items should exist yet
   const todoItems = screen.queryAllByRole("listitem");

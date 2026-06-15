@@ -10,7 +10,7 @@ const Todo: React.FC = () => {
     return (
     <ul className={classes.todos}>
         {todosCtx.items.map((item) => (
-            <ToDoList item={item} onRemoveTodo={todosCtx.removeTodo.bind(null, item.id)}/>
+            <ToDoList key={item.id} item={item} onRemoveTodo={todosCtx.removeTodo.bind(null, item.id)}/>
         ))}
     </ul>
     );
